@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Contract Analyzer • Instant Risk Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <span class="logo-icon">📋</span>
+                <h1>AI Contract Analyzer</h1>
+            </div>
+            <p class="tagline">Upload any contract, rental agreement, offer letter or terms &amp; get instant structured analysis before you sign.</p>
+        </header>
+
+        <!-- Upload Section -->
+        <div id="upload-card" class="upload-card">
+            <span class="upload-icon">📄</span>
+            <h2>Upload Your Contract PDF</h2>
+            <p id="dropzone-text">Drop your contract PDF here or click to browse</p>
+
+            <div class="file-input-wrapper">
+                <button type="button" class="btn btn-primary" onclick="document.getElementById('file-input').click()">
+                    Choose PDF File
+                </button>
+                <input type="file" id="file-input" class="file-input" accept=".pdf" />
+            </div>
+
+            <!-- Selected File Info -->
+            <div id="file-info" class="file-info">
+                <div class="file-details">
+                    <div class="file-name" id="file-name"></div>
+                    <div class="file-size" id="file-size"></div>
+                </div>
+                <button id="remove-btn" class="remove-btn" title="Remove file">✕</button>
+            </div>
+
+            <button id="analyze-btn" class="btn btn-primary mt-4" disabled>
+                🔍 Analyze Contract
+            </button>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p><strong>Analyzing your contract...</strong><br>
+            Extracting text with OCR • Detecting clauses • Generating risk report<br>
+            This usually takes 15–40 seconds depending on document length.</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error-box" class="error-box">
+            <h4>⚠️ Analysis Error</h4>
+            <p id="error-msg"></p>
+            <button class="btn btn-sm btn-secondary" onclick="document.getElementById('error-box').style.display='none'; document.getElementById('upload-card').style.display='block';">Try Again</button>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="results">
+            <div class="results-header">
+                <div>
+                    <h2 style="margin-bottom:4px;">Analysis Complete</h2>
+                    <p style="color:#64748b; font-size:0.95rem;">Here's what our AI found in your document</p>
+                </div>
+                <div id="risk-badge" class="risk-badge"></div>
+            </div>
+
+            <!-- Summary -->
+            <div class="summary-card">
+                <h3>📝 Contract Summary</h3>
+                <p id="summary-text" style="font-size:1.05rem; line-height:1.7;"></p>
+            </div>
+
+            <!-- Key Sections Grid -->
+            <div class="section-grid">
+                <!-- Payment Terms -->
+                <div class="section-card">
+                    <h4>💰 Payment Terms</h4>
+                    <div id="payment-list"></div>
+                </div>
+
+                <!-- Late Fees -->
+                <div class="section-card">
+                    <h4>⏰ Late Fees &amp; Penalties</h4>
+                    <div id="late-fees-list"></div>
+                </div>
+
+                <!-- Termination -->
+                <div class="section-card">
+                    <h4>🚪 Termination Clauses</h4>
+                    <div id="termination-list"></div>
+                </div>
+
+                <!-- Renewal -->
+                <div class="section-card">
+                    <h4>🔄 Renewal / Auto-Renewal</h4>
+                    <div id="renewal-list"></div>
+                </div>
+
+                <!-- Liability -->
+                <div class="section-card">
+                    <h4>⚖️ Liability &amp; Indemnity</h4>
+                    <div id="liability-list"></div>
+                </div>
+
+                <!-- Missing Signatures -->
+                <div class="section-card">
+                    <h4>✍️ Missing Signatures / Dates</h4>
+                    <div id="missing-list"></div>
+                </div>
+            </div>
+
+            <!-- Red Flags -->
+            <div class="section-card" style="margin-bottom: 30px; border-color: #fecaca;">
+                <h4 style="color:#991b1b;">🚩 Red Flags &amp; Suspicious Clauses</h4>
+                <div id="red-flags-list"></div>
+            </div>
+
+            <!-- MOST IMPORTANT: 5 Things -->
+            <div class="critical-section">
+                <h3>🚨 5 Things You Should Notice Before Signing</h3>
+                <div id="five-things-list"></div>
+                <p style="margin-top:16px; font-size:0.9rem; color:#7f1d1d; font-style:italic;">
+                    These are the most important practical warnings based on your document.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button id="copy-btn" class="btn btn-secondary">
+                    📋 Copy Full Report (JSON)
+                </button>
+                <button id="export-btn" class="btn btn-primary">
+                    📥 Export Report as .txt
+                </button>
+                <button id="new-analysis-btn" class="btn btn-secondary">
+                    🔄 Analyze Another Document
+                </button>
+            </div>
+
+            <p style="text-align:center; margin-top:30px; font-size:0.85rem; color:#64748b;">
+                This analysis is AI-generated for informational purposes only and does not replace professional legal advice.
+            </p>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
